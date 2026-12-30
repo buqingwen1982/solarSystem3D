@@ -1,0 +1,20 @@
+{
+  "name": "solar-system-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "给孩子逛一圈的 3D 太阳系漫游（Three.js 静态站）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#04060f" />
+    <meta name="description" content="可以动手逛的 3D 太阳系：拖动旋转，点击星球听它的故事。" />
+    <title>太阳系漫游 · 3D 太阳系</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app" aria-label="3D 太阳系场景"></div>
+
+    <!-- 加载遮罩 -->
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader-sun" aria-hidden="true"></div>
+      <p class="loader-title">正在飞往太阳系…</p>
+      <div class="loader-bar" aria-hidden="true"><i id="loader-fill"></i></div>
+      <p class="loader-pct" id="loader-pct">0%</p>
+    </div>
+
+    <!-- 顶部 HUD -->
+    <header id="hud">
+      <div class="brand">
+        <h1>太阳系漫游</h1>
+        <p>拖动旋转 · 双指缩放 · 点星球听故事</p>
+      </div>
+      <div class="speed" role="group" aria-label="行星公转速度">
+        <span class="speed-label">公转速度</span>
+        <button type="button" data-speed="0">暂停</button>
+        <button type="button" data-speed="1" class="is-active">1×</button>
+        <button type="button" data-speed="5">5×</button>
+        <button type="button" data-speed="20">20×</button>
+        <button type="button" data-speed="60">60×</button>
+      </div>
+    </header>
+
+    <!-- 首屏提示 -->
+    <div id="hint">点一下任意一颗星球，听听它的故事</div>
+
+    <!-- 星球信息卡 -->
+    <aside id="info-card" hidden>
+      <button type="button" class="card-close" id="btn-close" aria-label="关闭并回到全景">×</button>
+      <p class="card-eyebrow"><i class="card-dot" aria-hidden="true"></i><span id="card-kind"></span></p>
+      <h2 class="card-title"><span id="card-name"></span><small id="card-en"></small></h2>
+      <dl class="card-stats" id="card-stats"></dl>
+      <ul class="card-facts" id="card-facts"></ul>
+      <div class="card-actions">
+        <button type="button" class="btn btn-primary" id="btn-speak">朗读介绍</button>
+        <button type="button" class="btn btn-ghost" id="btn-home">回到全景</button>
+      </div>
+    </aside>
+
+    <p id="credit">
+      贴图 <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>（CC BY 4.0）
+    </p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
